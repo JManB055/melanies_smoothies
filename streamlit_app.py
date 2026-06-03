@@ -2,9 +2,9 @@
 import streamlit as st
 import os
 from snowflake.snowpark.functions import col
-from snowflake.snowpark.context import get_active_session
 
-session = get_active_session()
+cnx = st.connection("snowflake")
+session = cnx.session()
 
 # session.use_database("SMOOTHIES")
 # session.use_schema("PUBLIC")
